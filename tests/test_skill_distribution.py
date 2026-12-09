@@ -18,7 +18,14 @@ def run(root, script, *args):
 
 
 class DistributionTests(unittest.TestCase):
-    def test_old_skill_works_when_installed_alone(self):
+    def test_only_the_main_quantization_skill_is_discoverable(self):
+        skills = ROOT / "skills"
+        self.assertTrue((skills / "quantize-autoeval/SKILL.md").is_file())
+        old = skills / "quantize-and-evaluate"
+        self.assertFalse((old / "SKILL.md").exists())
+        self.assertFalse((old / "agents/openai.yaml").exists())
+
+    def test_old_cli_works_when_copied_alone(self):
         old = ROOT / "skills/quantize-and-evaluate"
         current = ROOT / "skills/quantize-autoeval/scripts/compare_pair.py"
         self.assertEqual((old / "scripts/compare_pair.py").read_text(encoding="utf-8"),
