@@ -14,7 +14,7 @@
 python scripts/compare_pair.py examples/pair.json
 ```
 
-[示例记录](skills/quantize-autoeval/examples/pair.json)使用合成数据，可直接用 ZIP 复算。原先使用 `$quantize-and-evaluate` 的提示词请改用 `$quantize-autoeval`。已有 Python 命令仍可从 `skills/quantize-and-evaluate/` 运行；单独复制该目录也可离线复算。
+[示例记录](skills/quantize-autoeval/examples/pair.json)使用合成数据，可直接用 ZIP 复算。原先使用 `$quantize-and-evaluate` 的提示词请改用 `$quantize-autoeval`。已有脚本请将目录从 `skills/quantize-and-evaluate/` 改为 `skills/quantize-autoeval/`，原有配对 JSON 可直接使用。
 
 ## aisbench-dataset-onboarding：LLM 文本精度数据集接入
 

@@ -24,9 +24,7 @@ def validate_skill(folder):
 
 
 def main():
-    # This directory preserves the standalone Python CLI at its historical path.
-    folders = {p.name: p for p in Path("skills").iterdir()
-               if p.is_dir() and p.name != "quantize-and-evaluate"}
+    folders = {p.name: p for p in Path("skills").iterdir() if p.is_dir()}
     if not folders:
         raise ValueError("No skill directories found")
     for folder in folders.values():

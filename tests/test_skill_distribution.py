@@ -21,19 +21,14 @@ class DistributionTests(unittest.TestCase):
     def test_only_the_main_quantization_skill_is_discoverable(self):
         skills = ROOT / "skills"
         self.assertTrue((skills / "quantize-autoeval/SKILL.md").is_file())
-        old = skills / "quantize-and-evaluate"
-        self.assertFalse((old / "SKILL.md").exists())
-        self.assertFalse((old / "agents/openai.yaml").exists())
+        self.assertFalse((skills / "quantize-and-evaluate").is_dir())
 
-    def test_old_cli_works_when_copied_alone(self):
-        old = ROOT / "skills/quantize-and-evaluate"
-        current = ROOT / "skills/quantize-autoeval/scripts/compare_pair.py"
-        self.assertEqual((old / "scripts/compare_pair.py").read_text(encoding="utf-8"),
-                         current.read_text(encoding="utf-8"))
+    def test_standalone_skill_can_read_a_legacy_pair(self):
+        skill = ROOT / "skills/quantize-autoeval"
         with tempfile.TemporaryDirectory() as temp:
-            install = Path(temp) / old.name
-            shutil.copytree(old, install)
-            result = run(install, "scripts/compare_pair.py", "examples/pair.json")
+            install = Path(temp) / skill.name
+            shutil.copytree(skill, install)
+            result = run(install, "scripts/compare_pair.py", str(ROOT / "tests/fixtures/legacy-quantization-pair.json"))
             self.assertEqual(result.returncode, 0, result.stderr)
             report = json.loads(result.stdout)
             self.assertEqual(report["threshold_status"], "pass")
