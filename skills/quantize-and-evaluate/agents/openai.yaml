@@ -1,4 +1,0 @@
-interface:
-  display_name: "量化测评（旧版入口）"
-  short_description: "兼容已有的配对测评调用，通过 quantize-autoeval 继续处理"
-  default_prompt: "使用 $quantize-and-evaluate 按原来的配对记录继续核验量化测评结果。"
