@@ -59,6 +59,16 @@ class DistributionTests(unittest.TestCase):
             for name in scripts:
                 result = run(root, name)
                 self.assertEqual(result.returncode, 0, result.stderr)
+            source = root / "skills/deploy-autoeval/SKILL.md"
+            source.parent.mkdir()
+            source.write_bytes(b"---\nname: deploy-autoeval\ndescription: sample\n---\n")
+            subprocess.run(["git", "add", "skills/deploy-autoeval"], cwd=root, check=True)
+            for name in scripts:
+                result = run(root, name)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("deploy-autoeval.zip", result.stderr)
+            result = run(root, scripts[0], "--build", "deploy-autoeval")
+            self.assertEqual(result.returncode, 0, result.stderr)
             skill = "quantize-autoeval"
             raw = (root / "skills" / skill / "SKILL.md").read_bytes()
             with ZipFile(root / "packages" / (skill + ".zip"), "w") as z:
