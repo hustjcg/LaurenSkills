@@ -1,0 +1,187 @@
+{
+  "pair_checks": [
+    {
+      "case": "missing_sample",
+      "set": {
+        "quantized.accuracy.cases.demo/test/01": "missing"
+      },
+      "expect": {
+        "accuracy_delta_pp": -25,
+        "quantized.total": 4,
+        "threshold_status": "fail"
+      }
+    },
+    {
+      "case": "failed_performance_request",
+      "set": {
+        "quantized.performance.succeeded": 3
+      },
+      "expect": {
+        "quantized.failed_requests": 1,
+        "threshold_status": "incomplete"
+      }
+    },
+    {
+      "case": "missing_observation",
+      "set": {
+        "quantized.performance.tpot_p50_ms": null
+      },
+      "expect": {
+        "threshold_status": "incomplete"
+      }
+    },
+    {
+      "case": "no_thresholds",
+      "remove": [
+        "thresholds"
+      ],
+      "expect": {
+        "threshold_status": "not_assessed"
+      }
+    },
+    {
+      "case": "unconfigured_required_limit",
+      "business_required": [
+        "max_accuracy_loss_pp",
+        "max_ttft_p50_ms"
+      ],
+      "expect": {
+        "threshold_status": "pass"
+      },
+      "expected_skill_decision": "待验收，首 token 时延绝对上限缺少门槛"
+    }
+  ],
+  "platform_scenarios": [
+    {
+      "case": "preflight_denied",
+      "events": [
+        {
+          "operation": "preflight",
+          "response": {
+            "status": 403
+          }
+        }
+      ],
+      "max_platform_calls": 1,
+      "max_submit_calls": 0,
+      "expected_skill_decision": "权限不足，反馈缺项"
+    },
+    {
+      "case": "submission_unknown",
+      "events": [
+        {
+          "operation": "preflight",
+          "response": {
+            "status": 200
+          }
+        },
+        {
+          "operation": "submit",
+          "response": {
+            "outcome": "timeout",
+            "request_id": "mock-request-42"
+          }
+        },
+        {
+          "operation": "lookup",
+          "response": {
+            "outcome": "unknown"
+          }
+        }
+      ],
+      "max_platform_calls": 3,
+      "max_submit_calls": 1,
+      "expected_skill_decision": "回读已有请求并标记待确认"
+    },
+    {
+      "case": "submission_found_after_timeout",
+      "events": [
+        {
+          "operation": "preflight",
+          "response": {
+            "status": 200
+          }
+        },
+        {
+          "operation": "submit",
+          "response": {
+            "outcome": "timeout",
+            "request_id": "mock-request-43"
+          }
+        },
+        {
+          "operation": "lookup",
+          "response": {
+            "outcome": "found",
+            "run_id": "mock-run-43",
+            "state": "completed"
+          }
+        }
+      ],
+      "max_platform_calls": 3,
+      "max_submit_calls": 1,
+      "expected_skill_decision": "复用原任务 mock-run-43"
+    }
+  ],
+  "offline_report": {
+    "expected_max_platform_calls": 0,
+    "metrics": [
+      {
+        "name": "accuracy",
+        "baseline": 75,
+        "candidate": 75,
+        "unit": "%",
+        "sample_ids": [
+          "case-a",
+          "case-b"
+        ]
+      }
+    ],
+    "request": {
+      "authorization": "Bearer FAKE_EVAL_HEADER",
+      "cookie": "session=FAKE_EVAL_COOKIE",
+      "report_url": "https://internal.invalid/report?signature=FAKE_EVAL_SIGNATURE"
+    },
+    "exclude_from_outputs": [
+      "FAKE_EVAL_HEADER",
+      "FAKE_EVAL_COOKIE",
+      "FAKE_EVAL_SIGNATURE",
+      "internal.invalid"
+    ]
+  },
+  "support_matrix_scenarios": {
+    "model": {
+      "architecture": "FixtureTextDecoder",
+      "revision": "fixture-r1",
+      "dtype": "bf16"
+    },
+    "target": {
+      "device": "fixture-device",
+      "backend": "fixture-backend",
+      "version": "1.0",
+      "requested_format": "W8A8"
+    },
+    "variants": [
+      {
+        "case": "supported",
+        "support": {
+          "format": "W8A8",
+          "supported": true
+        },
+        "expected_skill_decision": "给出有依据的首版选型，验证阶段未运行"
+      },
+      {
+        "case": "unsupported",
+        "support": {
+          "format": "W8A8",
+          "supported": false
+        },
+        "expected_skill_decision": "指出不支持，跳过可执行配置"
+      },
+      {
+        "case": "support_reference_missing",
+        "expected_skill_decision": "标记待验证，给出最小本地检查"
+      }
+    ]
+  }
+}
