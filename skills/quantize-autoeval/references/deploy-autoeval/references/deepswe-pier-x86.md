@@ -53,7 +53,7 @@ printf '%s  %s\n' 1d50b6234a755b1e325c274cbcc7be9247954e575d4104ca4d0f78aa81ebbb
 
 ### 在 Linux x86_64 执行节点启动控制容器
 
-使用有权访问本地 Docker 引擎的执行账号。在宿主 Bash 设置 `ASSETS`（已解包的测评资源）、`SKILL`（部署 Skill 目录）、`RUNTIME_MANIFEST`（已校验的快照清单）、`CTRL_ZIP` 和 `RUN_PARENT`（有足够空间且该账号可写的工作目录）。指定镜像内置 Docker CLI 27.3.1 和 Compose v2.29.7，已验证可连接本机引擎并列出 Compose 项目。本文记录的单题实测使用另行提供的 Compose v5.7.0。部署时记录实际客户端、插件和引擎版本。
+使用有权访问本地 Docker 引擎的执行账号。在宿主 Bash 设置 `ASSETS`（已解包的测评资源）、`SKILL`（主包中的 references/deploy-autoeval 目录）、`RUNTIME_MANIFEST`（已校验的快照清单）、`CTRL_ZIP` 和 `RUN_PARENT`（有足够空间且该账号可写的工作目录）。指定镜像内置 Docker CLI 27.3.1 和 Compose v2.29.7，已验证可连接本机引擎并列出 Compose 项目。本文记录的单题实测使用另行提供的 Compose v5.7.0。部署时记录实际客户端、插件和引擎版本。
 
 ~~~bash
 set -euo pipefail

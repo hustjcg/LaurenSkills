@@ -24,7 +24,7 @@ docker volume ls
 
 复用已有镜像时，按 [OBS 运行镜像手册](obs-images.md) 获取所需归档。该路径提供 Docker 镜像；继续准备与目标发布匹配的前端 dist、Compose、运行配置及迁移。若 OBS 中的应用版本不匹配，本节构建目标版本，数据集执行镜像仍可按锁定 ID 单独复用。
 
-在仓库根目录设置 REV（已选提交）、BUILD（新临时目录）、OUT（新发布目录）、SKILL（本 Skill 的绝对路径）、PLATFORM（如 linux/amd64）。示例按提交构建。若明确发布工作区快照，先在隔离目录按清单复制选定源文件和新增迁移，记录逐文件哈希，排除已有 .env、私钥、缓存和构建产物。下文统一从同一快照取材。
+在仓库根目录设置 REV（已选提交）、BUILD（新临时目录）、OUT（新发布目录）、SKILL（主包中 references/deploy-autoeval 的绝对路径）、PLATFORM（如 linux/amd64）。示例按提交构建。若明确发布工作区快照，先在隔离目录按清单复制选定源文件和新增迁移，记录逐文件哈希，排除已有 .env、私钥、缓存和构建产物。下文统一从同一快照取材。
 
 ~~~bash
 set -euo pipefail

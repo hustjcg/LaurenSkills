@@ -1,32 +1,28 @@
-# 模型量化与测评一体化 Skill 集合
+# 模型量化与评测工程
 
-这套 Agent Skills 将量化方案选择、对照测评和误差诊断串成一个流程。先用 `quantize-autoeval` 为目标设备选择量化方案，在同一批样本上比较量化前后的精度与性能；发现精度下降时，将测评结果交给 `quantization-diagnostics`，定位误差来源并设计下一轮实验。
+[quantize-autoeval](skills/quantize-autoeval/SKILL.md) 是安装和提测的唯一入口。它按任务选择量化验收、误差诊断、AISBench 数据集接入、技术详设、AutoEval 开发或部署恢复指南。完整实现、脚本和样例随入口一起分发。
 
-## 六个参评 Skill
+## 提测方式
 
-| 你要做什么 | 使用哪个技能 |
-| --- | --- |
-| 为目标设备选择量化方案，用 AutoEval 对比精度、吞吐、时延和峰值内存 | [quantize-autoeval](skills/quantize-autoeval/SKILL.md) |
-| 排查精度下降的原因，用逐层探针区分权重、激活和算子误差，设计下一轮实验 | [quantization-diagnostics](skills/quantization-diagnostics/SKILL.md) |
-| 把业务文本数据集接入 AISBench，确定样本范围和评分规则 | [aisbench-dataset-onboarding](skills/aisbench-dataset-onboarding/SKILL.md) |
-| 把需求落实为技术详设，并与 FR 的验收条件对齐 | [detailed-design](skills/detailed-design/SKILL.md) |
-| 在 AutoEval 实现任务或报告功能，回归并交接被测版本 | [develop-autoeval](skills/develop-autoeval/SKILL.md) |
-| 部署或升级 AutoEval，从任务入口核对样本和报告 | [deploy-autoeval](skills/deploy-autoeval/SKILL.md) |
+| 测评 | 提交对象 | 核对内容 |
+| --- | --- | --- |
+| 安全测评 | 从同一提交构建的完整 `quantize-autoeval.zip` | 整个目录，包括所有参考文件、可执行脚本、模板及夹具。记录提交 SHA 和扫描结果。 |
+| 质量测评 | `skills/quantize-autoeval/SKILL.md` 作为唯一调用入口，同一份包作为运行环境 | 按题目观察所选指南、执行结果和证据。可按需读取引用，不单独注册或评分子模块。 |
 
-## 快速上手
+从已检出的提交构建送测包。脚本读取 Git 暂存区；本地验证未提交的改动时，先暂存本次需要入包的文件。在仓库根目录执行：
 
-每个技能都有一个同名 [ZIP 安装包](packages/)。将 ZIP 解压到 Agent 的技能目录，或从 [skills](skills/) 复制完整的技能目录。以 Codex 为例，项目内的安装位置为 `.agents/skills/<技能名>/`。
+```sh
+python scripts/skill_packages.py --build quantize-autoeval --output-dir dist/evaluation
+```
 
-安装后，给出模型、目标设备和推理后端即可开始：
+取生成的 `dist/evaluation/quantize-autoeval.zip`。包内只有一个顶层目录和一个 `SKILL.md`。平台从源码读取时直接选择 `skills/quantize-autoeval/`。手工安装也可将该目录复制到 `.agents/skills/`；从旧布局升级时检查并移除之前单独安装的模块，以免重复触发。
 
-> 使用 `$quantize-autoeval`，为模型 <模型名> 在 <设备和推理后端> 上选择量化方案，并列出需要与原始模型对比的指标。
+安全扫描覆盖完整包。质量测评从短入口按需读取一条任务路径，默认使用随包样例；无需遍历全部参考、下载模型或启动平台。若整包扫描达到平台的 1 小时上限，记录超时阶段和未完成项，按相同提交复核。发布包同步遵循 [仓库协作规则](AGENTS.md)。
 
-想先看测评报告，可以在仓库根目录用 Python 3.9+ 运行合成示例：
+## 离线示例
 
-```bash
+```sh
 python skills/quantize-autoeval/scripts/compare_pair.py skills/quantize-autoeval/examples/pair.json
 ```
 
-示例中，两侧正确率均为 75%，量化模型吞吐为基线的 1.25 倍，首 token 时延中位数缩短了 14 ms，所有已设门槛均通过。
-
-上述合成示例可离线运行，用于验证指标计算和门槛判定。真实候选的交付验收需要可追溯的实测证据，并通过全部业务必需门槛。首版方案、诊断报告和验证状态的记录方式见[输入与交付约定](skills/quantize-autoeval/references/deliverables.md)。
+示例中两侧准确率均为 75%，候选的吞吐为基线的 1.25 倍。合成样本用于校验计算和门槛判定，真实交付仍需可追溯的实测证据。详见[配对记录与复算](skills/quantize-autoeval/references/pair-record.md)。

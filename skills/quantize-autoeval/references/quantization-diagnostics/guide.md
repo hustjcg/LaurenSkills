@@ -1,13 +1,6 @@
----
-name: quantization-diagnostics
-description: 排查模型量化后的精度下降或异常输出。根据任务切片、逐层探针或配对消融定位敏感层与误差来源，设计下一轮实验。仅需生成量化方案、比较基线与候选报告或判断交付门槛时，使用 quantize-autoeval。
-metadata:
-  author: "chenkaiyan"
-  category: "Software Development"
-  version: "1.0.0"
----
-
 # 从模型架构到量化调优
+
+原模块作者：chenkaiyan。本指南的脚本与资源路径以本目录为基准。
 
 从用户要解释的退化现象或要验证的量化误差假设入手。已有基线、候选或配对报告时，直接复核可比性并定位退化切片。诊断需要对照配置时，再核查架构和精度、准备首版实验。只有探针数据时可先做局部分析，保留待确认的模型、精度和后端条件。
 

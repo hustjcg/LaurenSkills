@@ -69,9 +69,12 @@ def main():
     skills = skill_names()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", choices=skills, metavar="SKILL", help="rebuild this skill before checking")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "packages",
+                        help="directory to build and verify archives in (default: packages/)")
     args = parser.parse_args()
-    folder = ROOT / "packages"
+    folder = args.output_dir
     if args.build:
+        folder.mkdir(parents=True, exist_ok=True)
         files = source_files(args.build)
         rebuild(folder / f"{args.build}.zip", files)
 

@@ -4,7 +4,7 @@
 
 DeepSWE 若使用原生 Pier，按 [Pier x86 部署与验收](deepswe-pier-x86.md) 操作。下文的 DeepSWE 配置、SSH 模板和平台运行 ID 对应 AISBench/Harbor。
 
-平台主机、生成模板的执行节点和运行预检的客户端各自按[部署入口](../SKILL.md)设置本机的 `SKILL`。以下 Python 工具取自对应版本的 `$SKILL/scripts`，SQL、清单和启动配置取自已校验的 `$KIT`。
+平台主机、生成模板的执行节点和运行预检的客户端各自按[部署入口](../guide.md)设置本机的 `SKILL`。以下 Python 工具取自对应版本的 `$SKILL/scripts`，SQL、清单和启动配置取自已校验的 `$KIT`。
 
 ## 1. 在执行节点准备文件
 

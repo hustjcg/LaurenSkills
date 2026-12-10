@@ -1,17 +1,10 @@
----
-name: aisbench-dataset-onboarding
-description: Onboard LLM text accuracy datasets into AISBench when the model reads text and its answer or choice is scored under a text evaluation protocol. Covers QA on existing transcripts, math, multiple choice, summarization, related feature requests, implementation, tests, and acceptance. Excludes tasks requiring image or audio input, other multimodal or traditional vision tasks, embedding/reranking, serving, performance benchmarking, and deployment.
-metadata:
-  author: "chenluwen"
-  category: "Software Development"
-  version: "1.0.0"
----
-
 # AISBench LLM 文本精度评测数据集接入
+
+原模块作者：chenluwen。本指南的脚本与资源路径以本目录为基准。
 
 先看评测时模型实际读取什么、协议给什么计分。给定转写稿，用文本问题和参考答案评问答准确率，按文本任务接入。给定原始音频，让模型转写并评字错率，转入语音识别评测。混合需求中可独立验收的文本部分可以单独交付。
 
-按用户要求选择以下阶段，用中文交付。仅需 FR、详设或代码时交付对应部分。缺少模型或外部文档权限时，记录受影响的验收项，继续可独立完成的工作。Agent 工具调用轨迹与执行环境评测需单独设计。通用详设或跨端 FR 同步可交给 detailed-design。
+按用户要求选择以下阶段，用中文交付。仅需 FR、详设或代码时交付对应部分。缺少模型或外部文档权限时，记录受影响的验收项，继续可独立完成的工作。Agent 工具调用轨迹与执行环境评测需单独设计。通用详设或跨端 FR 同步可参见 [detailed-design](../detailed-design/guide.md)。
 
 ## 适用范围
 

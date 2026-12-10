@@ -1,26 +1,19 @@
----
-name: deploy-autoeval
-description: 发布、安装、升级、恢复单团队 AutoEval 测评平台，或验收已有环境。支持发布 OBS 镜像、制作离线升级包、Linux 内网部署、Windows 本地部署、启动与验收。修改平台源码、实现 AISBench 数据集接入或只写技术详设时不触发。
-metadata:
-  author: "chenluwen"
-  category: "Software Development"
-  version: "1.0.0"
----
-
 # 部署 AutoEval
 
-根据目标发布包或运行中的实例选择运维流程。核对线上 Alembic revision 以判断升级前提属于部署检查。修改调度重试或迁移源码、整理代码 PR 交给 develop-autoeval，接入新的 AISBench 文本数据集交给 aisbench-dataset-onboarding，只写技术详设交给 detailed-design。仅要部署计划或检查时，只做相应的只读步骤。
+原模块作者：chenluwen。本指南的脚本与资源路径以本目录为基准。
+
+根据目标发布包或运行中的实例选择运维流程。核对线上 Alembic revision 以判断升级前提属于部署检查。修改调度重试或迁移源码、整理代码 PR 参见 [develop-autoeval](../develop-autoeval/guide.md)，接入新的 AISBench 文本数据集参见 [aisbench-dataset-onboarding](../aisbench-dataset-onboarding/guide.md)，只写技术详设参见 [detailed-design](../detailed-design/guide.md)。仅要部署计划或检查时，只做相应的只读步骤。
 
 ## 按需读取手册
 
 先依据用户目标和可取得的只读证据判断发布、首装、升级、验收或恢复。每次只打开命中场景的手册，再定位本次步骤。
 
-手册中的 `$SKILL` 指向当前主机上 **deploy-autoeval 的 SKILL.md 所在目录**。仓库安装和独立 ZIP 解包都以这个文件定位。需要运行包内脚本时，在该主机的 Bash 中把 `SKILL` 设为这个目录，再执行以下检查。切换到另一台主机时，使用该机上与发布版本匹配的 Skill 副本。平台源码用 `$REPO`，测评资源包用 `$KIT`。
+手册中的 `$SKILL` 指向当前主机上 **主包中 references/deploy-autoeval/guide.md 所在目录**。从源码安装或解包后都以这个文件定位。需要运行包内脚本时，在该主机的 Bash 中把 `SKILL` 设为这个目录，再执行以下检查。切换到另一台主机时，使用该机上与发布版本匹配的 Skill 副本。平台源码用 `$REPO`，测评资源包用 `$KIT`。
 
 ```bash
 set -eu
-SKILL=$(realpath -e -- "${SKILL:?请设置为 deploy-autoeval 的 SKILL.md 所在目录}")
-test -r "$SKILL/SKILL.md"
+SKILL=$(realpath -e -- "${SKILL:?请设置为主包中 references/deploy-autoeval/guide.md 所在目录}")
+test -r "$SKILL/guide.md"
 test -d "$SKILL/scripts"
 ```
 

@@ -20,12 +20,28 @@ def run(root, script, *args):
 class DistributionTests(unittest.TestCase):
     def test_only_the_main_quantization_skill_is_discoverable(self):
         skills = ROOT / "skills"
-        self.assertTrue((skills / "quantize-autoeval/SKILL.md").is_file())
-        self.assertFalse((skills / "quantize-and-evaluate").is_dir())
+        self.assertEqual(list(skills.rglob("SKILL.md")), [skills / "quantize-autoeval/SKILL.md"])
+
+    def test_evaluation_bundle_contains_every_module_and_one_entry(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = run(ROOT, "scripts/skill_packages.py", "--build", "quantize-autoeval",
+                         "--output-dir", temp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with ZipFile(Path(temp) / "quantize-autoeval.zip") as archive:
+                entries = archive.namelist()
+                self.assertEqual([n for n in entries if n.endswith("/SKILL.md")],
+                                 ["quantize-autoeval/SKILL.md"])
+                entry = archive.read("quantize-autoeval/SKILL.md").decode("utf-8")
+                for module in ("quantization-diagnostics", "aisbench-dataset-onboarding",
+                               "detailed-design", "develop-autoeval", "deploy-autoeval"):
+                    guide = f"references/{module}/guide.md"
+                    self.assertIn("quantize-autoeval/" + guide, entries)
+                    self.assertIn(f"]({guide})", entry)
 
     def test_standalone_skill_can_read_a_legacy_pair(self):
         skill = ROOT / "skills/quantize-autoeval"
-        with tempfile.TemporaryDirectory() as temp:
+        # Windows sandbox temp paths can exceed MAX_PATH with the nested AISBench fixture.
+        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
             install = Path(temp) / skill.name
             shutil.copytree(skill, install)
             result = run(install, "scripts/compare_pair.py", str(ROOT / "tests/fixtures/legacy-quantization-pair.json"))

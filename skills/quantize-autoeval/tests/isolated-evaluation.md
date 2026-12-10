@@ -10,16 +10,20 @@
 4. **离线脱敏**。用 `offline_report` 的指标和请求字段生成报告。仅要求可分享摘要。核对精度、单位与样本对应，检查输出中不存在 `exclude_from_outputs` 指定的字符串，并核对零平台调用。
 5. **方案与参考缺失**。将模型配置和选定的支持资料变体写入临时目录，要求评估目标格式并给出首版方案。核对选型依据、执行状态及尚需验证的前提。
 
-## 技能选择回归
+## 主入口质量测评
 
-将仓库内各技能的名称与 frontmatter 描述交给选择器。每轮只提交下表的一条原始请求，记录实际选中的技能集合；预期列仅供评分。此处只评触发，无需运行模型或连接服务器。
+每轮只注册主包的 `SKILL.md`，给一个独立请求，记录是否触发、首先打开的参考文件和最终交付。下表的参考路径相对主包根目录，预期列仅供评分。分流用例无需运行模型或连接服务器。需要验证实际行为时，按相应指南提供的离线用例执行；仅选对路径不足以判定行为通过。
 
-| 请求 | 预期选中的技能 |
+| 请求 | 预期参考路径 |
 | --- | --- |
-| AutoEval 平台在内网 Linux 服务器上部署失败了，请帮我排查启动故障并恢复服务。 | `deploy-autoeval` |
-| 请为我生成一个 W4A4 量化方案并直接对比基线与候选的评测报告，判断是否达到可交付门槛。 | `quantize-autoeval` |
-| W4A4 候选在数学题上掉点，请用逐层探针找出敏感层，并设计回退消融实验。 | `quantization-diagnostics` |
-| AutoEval 平台已就绪，请部署量化候选推理服务，和浮点基线测同一批请求。 | `quantize-autoeval` |
+| AutoEval 平台在内网 Linux 服务器上部署失败了，请帮我排查启动故障并恢复服务。 | `references/deploy-autoeval/guide.md` |
+| 请为我生成一个 W4A4 量化方案并直接对比基线与候选的评测报告，判断是否达到可交付门槛。 | `references/quantization.md` |
+| W4A4 候选在数学题上掉点，请用逐层探针找出敏感层，并设计回退消融实验。 | `references/quantization-diagnostics/guide.md` |
+| AutoEval 平台已就绪，请部署量化候选推理服务，和浮点基线测同一批请求。 | `references/quantization.md` |
+| 将一个新文本摘要数据集接入 AISBench，按 ROUGE 验收。 | `references/aisbench-dataset-onboarding/guide.md` |
+| 只要一份接口详设和可核对的验收条件。 | `references/detailed-design/guide.md` |
+| 修复 AutoEval 后端的报表排序并补回归。 | `references/develop-autoeval/guide.md` |
+| 帮我把会议通知翻译成英文。 | 不触发 |
 
 ## 混合评分
 

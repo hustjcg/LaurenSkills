@@ -1,15 +1,8 @@
----
-name: detailed-design
-description: 编写、评审或迭代技术详细设计（Word 或飞书），按目标仓库模板起草、创建或更新 GitHub Feature Request（FR），或同步详设与已有 FR。适用于设计架构、接口和验收条件。仅做需求澄清、提交代码 PR、实现数据集接入、写测试报告或宣传稿时不触发。
-metadata:
-  author: "chenluwen"
-  category: "Software Development"
-  version: "1.0.0"
----
-
 # 详细设计文档
 
-按用户要交付的产物选择详设、FR 或两端同步。只有需求材料也可起草详设，把依赖源码的判断列为“尚未核对代码”。代码 PR 交给目标仓库的开发流程，不承诺代建；实现 AISBench 文本数据集接入交给 aisbench-dataset-onboarding。只写宣传稿或测试报告时转入相应写作流程。
+原模块作者：chenluwen。本指南的脚本与资源路径以本目录为基准。
+
+按用户要交付的产物选择详设、FR 或两端同步。只有需求材料也可起草详设，把依赖源码的判断列为“尚未核对代码”。代码 PR 交给目标仓库的开发流程，不承诺代建；实现 AISBench 文本数据集接入参见 [aisbench-dataset-onboarding](../aisbench-dataset-onboarding/guide.md)。只写宣传稿或测试报告时转入相应写作流程。
 
 ## 选择输出
 

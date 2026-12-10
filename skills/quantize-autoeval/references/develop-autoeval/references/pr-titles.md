@@ -7,7 +7,7 @@
    gh api --paginate "repos/$repo/pulls?state=all&per_page=100" --jq '.[] | [.number, .state, .merged_at, .title] | @tsv'
    ```
 
-2. **逐条拟名。** 依据 [开发 Skill](../SKILL.md) 的标题规则，结合正文、相对 base 的改动和提交，列出需要更改的「编号、原标题、新标题」。正文缺失时用 `gh pr view <编号> --repo $repo --json files,commits` 查证。例如，改动涉及两个 OAuth 提供方和登录页面时，可将「登录功能开发」改为 `feat(identity): 接入双平台 OAuth 登录`。保留已准确表达改动且格式合规的标题。
+2. **逐条拟名。** 依据 [开发 Skill](../guide.md) 的标题规则，结合正文、相对 base 的改动和提交，列出需要更改的「编号、原标题、新标题」。正文缺失时用 `gh pr view <编号> --repo $repo --json files,commits` 查证。例如，改动涉及两个 OAuth 提供方和登录页面时，可将「登录功能开发」改为 `feat(identity): 接入双平台 OAuth 登录`。保留已准确表达改动且格式合规的标题。
 
 3. **复核后写入。** 写入每条前用 `gh pr view $number --repo $repo --json title --jq .title` 回读。与拟定新标题相同则记为已满足；与盘点时的原标题相同时，执行 `gh pr edit $number --repo $repo --title $newTitle`。标题已被协作者改成第三个值时，重新审视该条。读取失败时跳过本条写入；写入响应不确定时先回读，再决定是否重试。
 

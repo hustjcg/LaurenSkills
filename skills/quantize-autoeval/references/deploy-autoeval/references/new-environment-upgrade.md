@@ -85,7 +85,7 @@ dc run --rm --no-deps api alembic current  # 核对 0042_target_service_kind
 
 ## 4. 在 x86 节点用预装 Pier 镜像跑一个样本
 
-成品镜像内已有 `/opt/pier`、`/opt/miniswe` 和 `/opt/pier-lite`。下面从宿主启动控制容器，保留 Pier 需要的宿主绝对路径。设置 `ASSETS` 为已验证的执行资源解包目录，`JOBS` 为新建的私有可写目录，`SKILL` 为部署 Skill 的目录，`RUNTIME_MANIFEST` 为已校验的 11 月 24 日镜像清单，均使用绝对路径。使用本地 Docker Unix socket 的受信任执行账号。下例针对常规 Linux Docker；rootless 节点按 [Pier 执行手册](deepswe-pier-x86.md)核对 socket 和用户映射。
+成品镜像内已有 `/opt/pier`、`/opt/miniswe` 和 `/opt/pier-lite`。下面从宿主启动控制容器，保留 Pier 需要的宿主绝对路径。设置 `ASSETS` 为已验证的执行资源解包目录，`JOBS` 为新建的私有可写目录，`SKILL` 为主包中的 references/deploy-autoeval 目录，`RUNTIME_MANIFEST` 为已校验的 11 月 24 日镜像清单，均使用绝对路径。使用本地 Docker Unix socket 的受信任执行账号。下例针对常规 Linux Docker；rootless 节点按 [Pier 执行手册](deepswe-pier-x86.md)核对 socket 和用户映射。
 
 ~~~bash
 set -euo pipefail

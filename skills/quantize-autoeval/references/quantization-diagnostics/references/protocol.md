@@ -51,13 +51,13 @@ Runtime 对照需确认输入、量化尺度与轴、padding/layout、舍入/截
 在工件目录使用 Python 3.10+ 运行。分析与计划脚本使用标准库，线性回放需 NumPy。在 Windows 上若 `python` 指向 Microsoft Store 占位符，改用项目虚拟环境或可用的 Python 解释器。
 
 ```text
-python <skill>/scripts/linear_replay.py replay.json > probes.jsonl
-python <skill>/scripts/analyze_probes.py probes.jsonl --output analysis.json
-python <skill>/scripts/plan_experiments.py analysis.json candidates.json --budget 4 --min-relative-l2 0.01 --kernel-gap-tolerance 0.01 > next.json
-python <skill>/scripts/linear_replay.py replay.json --plan next.json --experiment-id layer0-weight-group32 --timing > candidate.jsonl
+python <module>/scripts/linear_replay.py replay.json > probes.jsonl
+python <module>/scripts/analyze_probes.py probes.jsonl --output analysis.json
+python <module>/scripts/plan_experiments.py analysis.json candidates.json --budget 4 --min-relative-l2 0.01 --kernel-gap-tolerance 0.01 > next.json
+python <module>/scripts/linear_replay.py replay.json --plan next.json --experiment-id layer0-weight-group32 --timing > candidate.jsonl
 ```
 
-将 `<skill>` 替换为 skill 目录的绝对路径。命令中的两个阈值是示例，实际取值来自基线噪声和诊断目标。重定向使用 UTF-8 或 PowerShell 7；旧版 Windows PowerShell 可通过 Python 子进程写文件或用 `Set-Content -Encoding UTF8`。检查每步进程退出码。
+将 `<module>` 替换为主包中 references/quantization-diagnostics 目录的绝对路径。命令中的两个阈值是示例，实际取值来自基线噪声和诊断目标。重定向使用 UTF-8 或 PowerShell 7；旧版 Windows PowerShell 可通过 Python 子进程写文件或用 `Set-Content -Encoding UTF8`。检查每步进程退出码。
 
 线性回放从已采集的 `.npz` 读取 `x[tokens,in]`、`w[out,in]` 和可选 `bias[out]`。例如 `replay.json` 可以包含以下实验。相对路径以 manifest 所在目录为基准。
 
