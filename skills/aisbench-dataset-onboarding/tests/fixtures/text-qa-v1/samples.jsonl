@@ -1,0 +1,4 @@
+{"id":"train-1","split":"train","question":"One plus one?","answer":"2"}
+{"id":"q1","split":"test","question":"Two plus two?","answer":"4"}
+{"id":"q2","split":"test","question":"Capital of Italy?","answer":"Rome"}
+{"id":"q3","split":"test","question":"Opposite of cold?","answer":"hot"}
