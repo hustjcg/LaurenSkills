@@ -15,7 +15,7 @@
 
 ## 快速上手
 
-将所选技能的完整目录从 [skills](skills/) 复制到 Agent 的技能目录，也可以解压对应的[安装包](packages/)。以 Codex 为例，项目内的安装位置为 `.agents/skills/<技能名>/`。
+每个技能都有一个同名 [ZIP 安装包](packages/)。将 ZIP 解压到 Agent 的技能目录，或从 [skills](skills/) 复制完整的技能目录。以 Codex 为例，项目内的安装位置为 `.agents/skills/<技能名>/`。
 
 安装后，给出模型、目标设备和推理后端即可开始：
 

@@ -51,14 +51,19 @@ class DistributionTests(unittest.TestCase):
                 source.parent.mkdir(parents=True)
                 raw = f"---\nname: {skill}\ndescription: sample\n---\n".encode()
                 source.write_bytes(raw)
-                for ext in ((".skill", ".zip") if skill == "detailed-design" else (".zip",)):
-                    with ZipFile(root / "packages" / (skill + ext), "w") as z:
-                        z.writestr(f"{skill}/SKILL.md", raw)
+                with ZipFile(root / "packages" / (skill + ".zip"), "w") as z:
+                    z.writestr(f"{skill}/SKILL.md", raw)
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
             subprocess.run(["git", "-c", "core.autocrlf=false", "add", "skills"], cwd=root, check=True)
             for name in scripts:
                 result = run(root, name)
                 self.assertEqual(result.returncode, 0, result.stderr)
+            legacy = root / "packages/detailed-design.skill"
+            shutil.copyfile(legacy.with_suffix(".zip"), legacy)
+            result = run(root, scripts[0])
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("unexpected packages: detailed-design.skill", result.stderr)
+            legacy.unlink()
             source = root / "skills/deploy-autoeval/SKILL.md"
             source.parent.mkdir()
             source.write_bytes(b"---\nname: deploy-autoeval\ndescription: sample\n---\n")

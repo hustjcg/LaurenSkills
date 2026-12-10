@@ -1,4 +1,4 @@
-"""Check released skill packages against the Git index, or rebuild one skill."""
+"""Check each skill's ZIP against the Git index, or rebuild one ZIP."""
 
 import argparse
 import re
@@ -12,12 +12,11 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def release_formats():
+def skill_names():
     entries = subprocess.check_output(
         ["git", "ls-files", "-z", "--", ":(glob)skills/*/SKILL.md"], cwd=ROOT,
     ).decode("utf-8").split("\0")
-    skills = [Path(entry).parent.name for entry in entries if entry]
-    return {skill: (".zip", ".skill") if skill == "detailed-design" else (".zip",) for skill in skills}
+    return [Path(entry).parent.name for entry in entries if entry]
 
 
 def source_files(skill):
@@ -67,23 +66,24 @@ def check(package, files):
 
 
 def main():
-    releases = release_formats()
+    skills = skill_names()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", choices=releases, metavar="SKILL", help="rebuild this skill before checking")
+    parser.add_argument("--build", choices=skills, metavar="SKILL", help="rebuild this skill before checking")
     args = parser.parse_args()
     folder = ROOT / "packages"
     if args.build:
         files = source_files(args.build)
-        for ext in releases[args.build]:
-            rebuild(folder / (args.build + ext), files)
+        rebuild(folder / f"{args.build}.zip", files)
 
-    required = {folder / (name + ext) for name, exts in releases.items() for ext in exts}
+    required = {folder / f"{name}.zip" for name in skills}
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for link in re.findall(r"\]\((packages/[^)]+)\)", readme):
         if not (ROOT / link).is_file():
             raise ValueError(f"README links to missing package {link}")
-    packages = required | {path for path in folder.iterdir() if path.suffix in (".zip", ".skill")}
-    for package in sorted(packages):
+    archives = set(folder.glob("*.zip")) | set(folder.glob("*.skill"))
+    if unexpected := archives - required:
+        raise ValueError("unexpected packages: " + ", ".join(sorted(path.name for path in unexpected)))
+    for package in sorted(required):
         files = source_files(package.stem)
         try:
             check(package, files)
