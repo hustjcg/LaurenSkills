@@ -4,7 +4,7 @@ description: 面向模型量化与评测工程。为目标设备选择量化方�
 metadata:
   author: "jincanguo"
   category: "Software Development"
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # 量化与测评向导
