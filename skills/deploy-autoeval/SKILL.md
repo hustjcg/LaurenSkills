@@ -1,6 +1,6 @@
 ---
 name: deploy-autoeval
-description: 部署、升级、验收或恢复单团队 AutoEval 测评平台。适用于按远端 main 发布 OBS 镜像、制作跨环境离线升级包、Linux 内网部署、Windows 本地开发和测评验收。
+description: 发布、安装、升级、恢复单团队 AutoEval 测评平台，或验收已有环境。支持发布 OBS 镜像、制作离线升级包、Linux 内网部署、Windows 本地部署、启动与验收。修改平台源码、实现 AISBench 数据集接入或只写技术详设时不触发。
 metadata:
   author: "chenluwen"
   category: "Software Development"
@@ -9,11 +9,11 @@ metadata:
 
 # 部署 AutoEval
 
-在能访问目标的会话中执行以下流程。按用户给定目标选择发布版本、主机和验收环境。单纯编写方案或检查部署时仅执行相应的只读步骤。
+根据目标发布包或运行中的实例选择运维流程。核对线上 Alembic revision 以判断升级前提属于部署检查。修改调度重试或迁移源码、整理代码 PR 交给 develop-autoeval，接入新的 AISBench 文本数据集交给 aisbench-dataset-onboarding，只写技术详设交给 detailed-design。仅要部署计划或检查时，只做相应的只读步骤。
 
 ## 按需读取手册
 
-先依据用户目标和可取得的只读证据判断发布、首装、升级、验收或恢复。每次只打开命中场景的手册，再定位本次步骤。修改 AutoEval 代码或整理 PR 时交给 develop-autoeval。
+先依据用户目标和可取得的只读证据判断发布、首装、升级、验收或恢复。每次只打开命中场景的手册，再定位本次步骤。
 
 手册中的 `$SKILL` 指向当前主机上 **deploy-autoeval 的 SKILL.md 所在目录**。仓库安装和独立 ZIP 解包都以这个文件定位。需要运行包内脚本时，在该主机的 Bash 中把 `SKILL` 设为这个目录，再执行以下检查。切换到另一台主机时，使用该机上与发布版本匹配的 Skill 副本。平台源码用 `$REPO`，测评资源包用 `$KIT`。
 
@@ -38,7 +38,7 @@ test -d "$SKILL/scripts"
 1. 在源码目录运行 `git rev-parse --show-toplevel`、`git status --short`、`git rev-parse HEAD`。读取本次版本的 AGENTS.md、README.md、backend/README.md，确认 frontend、backend、deploy/intranet 都来自同一源码。工作区有未提交修改时，区分“指定提交”和“包含本地改动的快照”；缺少版本选择且差异影响发布时先确认。保留原工作区。
 2. 从当次任务或受保护部署清单确定目标、既有 Compose 项目/卷、访问路径、允许写入范围、发布源及恢复位置。历史验收记录仅供复现。发现现有服务先取证，再选择首次安装、同工作空间升级或隔离演练。缺目标时仍可完成离线包准备。身份模式、OAuth 回调、管理员引导和凭据按所选提交的 backend/README.md 与目标配置核对。
 3. Linux 服务器按[内网单机发布](references/intranet.md)执行。Windows 开发工作站按[本地部署](references/windows.md)执行。升级或迁移先读[验收与恢复](references/acceptance-recovery.md)的停写与备份步骤。所有命令从手册注明的目录运行，匹配目标发布版本。配置、对象和密钥留在受保护位置。
-4. 跨环境安装、任务页面选项为空或要求真实测评时，先按[跨环境测评资源](references/evaluation-bootstrap.md)导入版本化 Profile、Full/Lite 清单及 S3 实物，在目标机注册模型和 SSH 资源、准备执行节点挂载并重新编译。用随包目录检查定位缺项，再让真实 Worker 执行所选任务的预检。每个数据集的精简验收都需要独立记录。
+4. 跨环境安装、任务选项缺失或需要真实测评时，按[跨环境测评资源](references/evaluation-bootstrap.md)逐层取证。先核对目标机的配置、模型和 SSH 资源绑定，记录缺项及配置来源。再核对所选数据集的版本化 Profile、Full/Lite 清单、S3 实物和节点挂载，记录清单位置及首个差异。需要恢复入口时，按手册导入所缺资源、注册绑定并准备挂载。前置条件齐备后，在执行授权内重新编译，让目标 Worker 对同一资源和任务预检，记录作业 ID 和就绪结果。缺项时写明阻塞位置和继续条件。只有离线清单证据时，Worker 预检标为未验证。逐数据集保留结论。
 5. 任务包含验收时，按[验收与恢复](references/acceptance-recovery.md)检查用户指定的层，分别记录目标环境与隔离环境证据。真实测评或探测须在本次授权内使用指定的模型、资源、样本和费用策略。遇请求结果未知时保留原运行。
 6. 交付版本、入口、各层验收结果及恢复位置。说明当前可使用哪些能力，列出失败或未验项的直接原因。
 
