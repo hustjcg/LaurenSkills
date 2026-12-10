@@ -1,10 +1,10 @@
 ---
 name: quantize-autoeval
-description: 根据模型和目标推理环境生成量化方案，使用 AutoEval 报告比较原始模型与量化候选，迭代精度、内存和性能。
+description: 为目标模型和推理环境选择量化方案（如 W4A4），或对照浮点基线与量化候选的测评报告，按精度、内存和性能门槛判断能否交付。AutoEval 在此用于模型测评；平台自身的安装、启动故障和服务恢复由 deploy-autoeval 处理。
 metadata:
   author: "jincanguo"
   category: "Software Development"
-  version: "0.0.4"
+  version: "0.0.5"
 ---
 
 # 模型量化与 AutoEval 调优
@@ -19,7 +19,7 @@ metadata:
 
 | 参考文件 | 何时读取 |
 | --- | --- |
-| [真实执行与平台操作](references/execution.md) | 用户已授权真实导出、部署或 AutoEval 执行时，按本次步骤读取。 |
+| [真实执行与平台操作](references/execution.md) | 用户已授权导出量化模型、部署候选推理服务或运行模型测评时，按本次步骤读取。 |
 | [配对记录与复算](references/pair-record.md) | 构造、核验或复算正式配对记录时读取。 |
 | [输入与交付约定](references/deliverables.md) | 交付首版方案、完整诊断或验收报告时，读取适用字段及状态。 |
 
