@@ -4,7 +4,7 @@ description: 发布、安装、升级、恢复单团队 AutoEval 测评平台，
 metadata:
   author: "chenluwen"
   category: "Software Development"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 部署 AutoEval
