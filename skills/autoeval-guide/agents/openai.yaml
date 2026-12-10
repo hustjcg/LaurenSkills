@@ -1,0 +1,4 @@
+interface:
+  display_name: "量化与测评向导"
+  short_description: "根据目标和已有材料选择量化与测评技能，并衔接后续工作"
+  default_prompt: "使用 $autoeval-guide 比较已有的基线与量化候选报告，并在精度损失超过验收线时排查原因。"
