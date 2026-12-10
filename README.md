@@ -27,3 +27,5 @@ python skills/quantize-autoeval/scripts/compare_pair.py skills/quantize-autoeval
 ```
 
 示例中，两侧正确率均为 75%，量化模型吞吐为基线的 1.25 倍，首 token 时延中位数缩短了 14 ms，所有已设门槛均通过。
+
+上述合成示例可离线运行，用于验证指标计算和门槛判定。真实候选的交付验收需要可追溯的实测证据，并通过全部业务必需门槛。首版方案、诊断报告和验证状态的记录方式见[输入与交付约定](skills/quantize-autoeval/references/deliverables.md)。
