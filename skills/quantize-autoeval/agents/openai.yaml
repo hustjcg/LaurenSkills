@@ -1,4 +1,0 @@
-interface:
-  display_name: "模型量化与评测工程"
-  short_description: "按任务选择量化验收、掉点诊断、数据集接入、技术详设或平台开发部署流程"
-  default_prompt: "使用 $quantize-autoeval 为目标设备选择量化候选，核验基线与候选的测评报告，并给出下一轮建议。"

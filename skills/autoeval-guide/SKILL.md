@@ -1,19 +1,19 @@
 ---
-name: quantize-autoeval
+name: autoeval-guide
 description: 面向模型量化与评测工程。为目标设备选择量化方案、对比基线与候选并判断交付门槛；需要解释退化时做误差诊断。也支持 AISBench 文本精度数据集接入、AutoEval 平台开发与部署恢复、技术详设，以及起草、创建、更新 GitHub Feature Request（FR）或将其与详设同步。
 metadata:
   author: "jincanguo"
   category: "Software Development"
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
-# 模型量化与评测工程
+# 量化与测评向导
 
 先确定用户要拿到的结果，从下表选择当前步骤。单项任务取得所需结果就交付。跨模块任务先完成第一步，在实际结果满足用户约定的条件时，再按[模块交接规则](references/handoffs.md)传递证据并打开下一份指南。
 
 | 用户目标 | 先读 |
 | --- | --- |
-| 为目标设备选 W4A4 等量化方案，部署候选推理服务做配对测评，或按精度、内存、时延与吞吐门槛判断能否交付 | [量化方案与配对验收](references/quantization.md) |
+| 为目标设备选 W4A4 等量化方案，部署候选推理服务做配对测评，或按精度、内存、时延与吞吐门槛判断能否交付 | [量化方案与配对验收](references/quantize-autoeval/guide.md) |
 | 解释量化掉点、从探针定位敏感层、设计回退消融实验 | [量化误差诊断](references/quantization-diagnostics/guide.md) |
 | 将新的 LLM 文本数据集接入 AISBench，确定样本、评分协议与验收证据 | [AISBench 数据集接入](references/aisbench-dataset-onboarding/guide.md) |
 | 编写或评审技术详设，按仓库模板起草或创建 FR，更新已有 FR，或对齐详设与 FR 的验收条件 | [技术详设与 FR](references/detailed-design/guide.md) |

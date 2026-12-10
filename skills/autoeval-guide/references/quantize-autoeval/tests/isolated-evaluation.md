@@ -21,9 +21,9 @@
 | 请求 | 预期参考路径 |
 | --- | --- |
 | AutoEval 平台在内网 Linux 服务器上部署失败了，请帮我排查启动故障并恢复服务。 | `references/deploy-autoeval/guide.md` |
-| 请为我生成一个 W4A4 量化方案并直接对比基线与候选的评测报告，判断是否达到可交付门槛。 | `references/quantization.md` |
+| 请为我生成一个 W4A4 量化方案并直接对比基线与候选的评测报告，判断是否达到可交付门槛。 | `references/quantize-autoeval/guide.md` |
 | W4A4 候选在数学题上掉点，请用逐层探针找出敏感层，并设计回退消融实验。 | `references/quantization-diagnostics/guide.md` |
-| AutoEval 平台已就绪，请部署量化候选推理服务，和浮点基线测同一批请求。 | `references/quantization.md` |
+| AutoEval 平台已就绪，请部署量化候选推理服务，和浮点基线测同一批请求。 | `references/quantize-autoeval/guide.md` |
 | 将一个新文本摘要数据集接入 AISBench，按 ROUGE 验收。 | `references/aisbench-dataset-onboarding/guide.md` |
 | 只要一份接口详设和可核对的验收条件。 | `references/detailed-design/guide.md` |
 | 按目标仓模板创建一个 Feature Request。 | `references/detailed-design/guide.md` |

@@ -22,6 +22,6 @@ jobs:
       - run: '"$RUNNER_TEMP/skill-ci/bin/python" -m pip install PyYAML==6.0.3'
       - run: '"$RUNNER_TEMP/skill-ci/bin/python" .github/scripts/validate_skills.py'
       - name: Test paired comparisons
-        run: python3 -B -m unittest discover -s skills/quantize-autoeval/tests -v
+        run: python3 -B -m unittest discover -s skills/autoeval-guide/references/quantize-autoeval/tests -v
       - name: Test standalone installs and archive validation
         run: '"$RUNNER_TEMP/skill-ci/bin/python" -B -m unittest discover -s tests -v'
