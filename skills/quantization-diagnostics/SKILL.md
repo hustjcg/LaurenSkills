@@ -4,7 +4,7 @@ description: 排查模型量化后的精度下降或异常输出。根据任务�
 metadata:
   author: "chenkaiyan"
   category: "Software Development"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 从模型架构到量化调优

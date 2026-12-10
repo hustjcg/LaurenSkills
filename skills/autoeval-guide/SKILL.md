@@ -1,6 +1,8 @@
 ---
 name: autoeval-guide
 description: 为模型量化与 AutoEval 测评任务选择专业 skill。适用于用户不确定从哪里开始，或需要在数据集接入、量化对照测评、精度诊断、技术设计、平台开发与部署之间交接的场景。根据已有材料和目标交付物选择下一步。
+metadata:
+  version: "1.0.1"
 ---
 
 # 量化与测评向导

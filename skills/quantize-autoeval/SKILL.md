@@ -4,7 +4,7 @@ description: 为目标模型和推理环境选择量化方案（如 W4A4），�
 metadata:
   author: "jincanguo"
   category: "Software Development"
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 模型量化与 AutoEval 调优
