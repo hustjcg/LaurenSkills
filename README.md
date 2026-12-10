@@ -1,4 +1,12 @@
-# Quantization Evaluation Skills
+# 模型量化与测评 · Quantization Evaluation Skills
+
+这个技能库帮助你为目标设备选择模型量化方案，并用同一批样本比较浮点模型和量化模型。先核对精度损失、吞吐、首 token 时延和峰值内存是否达到业务门槛；如果精度下降，再从退化样本和层级探针找出值得验证的改动。
+
+| 你要解决的问题 | 从哪里开始 |
+| --- | --- |
+| 模型适合用什么位宽？量化后节省的资源是否值得精度损失？ | 用 [quantize-autoeval](skills/quantize-autoeval/SKILL.md) 选择候选配置，按相同条件测评基线与候选，逐项核对门槛。 |
+| 精度下降来自权重、激活，还是实际算子与伪量化的差异？ | 用 [quantization-diagnostics](skills/quantization-diagnostics/SKILL.md) 分析对齐的探针，按预算选择下一轮消融实验。 |
+| 现有测评集覆盖不到业务样本？ | 用 [aisbench-dataset-onboarding](skills/aisbench-dataset-onboarding/SKILL.md) 接入文本数据集，固定样本范围、判分规则和验收方法。 |
 
 ## 模型量化与 AutoEval 调优
 
@@ -154,7 +162,7 @@ python skills/detailed-design/scripts/style_docx.py source.docx --output styled.
 
 将下面这句话发给目标 Coding Agent：
 
-> 请从 https://github.com/llauren48/lauren-skills 安装 `skills/detailed-design` 技能，根据你当前的平台选择项目级技能目录，完整保留模板、参考文档和脚本；已有同名技能时先比较差异再处理，安装后检查技能能否被发现，并告诉我调用方式。
+> 请从 https://github.com/llauren48/quantization-evaluation-skills 安装 `skills/detailed-design` 技能，根据你当前的平台选择项目级技能目录，完整保留模板、参考文档和脚本；已有同名技能时先比较差异再处理，安装后检查技能能否被发现，并告诉我调用方式。
 
 请在目标项目中执行；如希望跨项目使用，将提示词中的“项目级”改为“个人级”。安装会写入技能目录，涉及额外权限时按当前 Agent 的提示处理，飞书授权仍需单独配置。
 
@@ -163,7 +171,7 @@ python skills/detailed-design/scripts/style_docx.py source.docx --output styled.
 先克隆本仓库，再根据目标 Agent 选择一种目录。下面以**目标项目使用 Claude Code**为例，PowerShell 命令可将目录替换为表中的其他项目级位置：
 
 ```powershell
-git clone https://github.com/llauren48/lauren-skills.git
+git clone https://github.com/llauren48/quantization-evaluation-skills.git
 # 将此路径替换为实际目标项目，不要直接使用占位路径
 $projectRoot = 'D:/path/to/your-project'
 $skillTarget = Join-Path $projectRoot '.claude/skills/detailed-design'
@@ -171,7 +179,7 @@ if (Test-Path -LiteralPath $skillTarget) {
     throw '目标技能已存在，请先比较版本，避免意外覆盖。'
 }
 New-Item -ItemType Directory -Force -Path (Split-Path $skillTarget) | Out-Null
-Copy-Item -LiteralPath './lauren-skills/skills/detailed-design' -Destination $skillTarget -Recurse
+Copy-Item -LiteralPath './quantization-evaluation-skills/skills/detailed-design' -Destination $skillTarget -Recurse
 ```
 
 目录最终应是 `<技能根目录>/detailed-design/SKILL.md`，而不是再套一层 `detailed-design/detailed-design/`。**不能只复制 SKILL.md**，否则会缺少固化模板和导出脚本。项目级安装适合团队共享，个人级安装适合跨项目复用；避免在多个被扫描目录中重复安装同名版本。
