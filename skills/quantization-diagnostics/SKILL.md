@@ -1,6 +1,10 @@
 ---
 name: quantization-diagnostics
 description: 给定模型与目标量化精度，识别架构并查找可行或可迁移的量化方案，生成首版配置，然后用 AutoEval 或同任务测评结果诊断掉点、筛选敏感层并迭代。从模型、已有方案、测评报告或探针数据接续。
+metadata:
+  author: "chenkaiyan"
+  category: "Software Development"
+  version: "0.0.2"
 ---
 
 # 从模型架构到量化调优

@@ -1,6 +1,10 @@
 ---
 name: quantize-autoeval
 description: 根据模型和目标推理环境生成量化方案，使用 AutoEval 报告比较原始模型与量化候选，迭代精度、内存和性能。
+metadata:
+  author: "jincanguo"
+  category: "Software Development"
+  version: "0.0.4"
 ---
 
 # 模型量化与 AutoEval 调优
