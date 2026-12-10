@@ -44,7 +44,9 @@ class DistributionTests(unittest.TestCase):
                 shutil.copyfile(ROOT / name, root / name)
             (root / "README.md").touch()
             (root / "packages").mkdir()
-            for skill in ("quantize-autoeval", "aisbench-dataset-onboarding", "detailed-design"):
+            for skill in (
+                "quantize-autoeval", "quantization-diagnostics", "aisbench-dataset-onboarding", "detailed-design"
+            ):
                 source = root / "skills" / skill / "SKILL.md"
                 source.parent.mkdir(parents=True)
                 raw = f"---\nname: {skill}\ndescription: sample\n---\n".encode()

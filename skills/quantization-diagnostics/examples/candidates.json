@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    {
+      "id": "mlp-per-token-activation",
+      "layer": "layers.0.mlp.down_proj",
+      "factor": "activation_quantization",
+      "patch": {"activation.granularity": "per_row"}
+    }
+  ]
+}

@@ -16,6 +16,50 @@ python scripts/compare_pair.py examples/pair.json
 
 [示例记录](skills/quantize-autoeval/examples/pair.json)使用合成数据，可直接用 ZIP 复算。原先使用 `$quantize-and-evaluate` 的提示词请改用 `$quantize-autoeval`。已有脚本请将目录从 `skills/quantize-and-evaluate/` 改为 `skills/quantize-autoeval/`，原有配对 JSON 可直接使用。
 
+## quantization-diagnostics：模型量化诊断与实验设计
+
+[技能源码](skills/quantization-diagnostics/SKILL.md) · [ZIP 安装包](packages/quantization-diagnostics.zip)
+
+给定一个模型和目标量化精度，先确认实际架构、可量化模块以及目标后端的支持情况，再给出首版方案。得到测评结果后，按退化任务和样本切片定位误差来源，设计下一轮消融。适用于稠密 Transformer、MoE、递推或混合架构、encoder-decoder、多模态等模型，量化边界以具体实现为准。
+
+`$quantize-autoeval` 可用于建立基线与候选的配对测评记录。把报告、对应产物和生效配置交给 `$quantization-diagnostics`，即可接续到掉点归因和下一轮实验。
+
+### 安装与调用
+
+复制完整的 [技能目录](skills/quantization-diagnostics/) 或解压 ZIP 到目标 Agent 的技能目录，保留 `references/`、`scripts/` 和 `examples/`。Codex 可将技能放在项目的 `.agents/skills/` 或个人的 `~/.agents/skills/`，然后用 `$quantization-diagnostics` 调用。
+
+| 手头的材料 | 交给 skill 的输入 | 可以得到 |
+| --- | --- | --- |
+| 一个模型 | 模型路径或仓库 ID、revision、目标位宽、设备及后端版本，已知时附质量和资源上限 | 架构与模块映射、同模型配方或可迁移参考、首版配置及验证步骤 |
+| 量化产物和测评结果 | 原始与候选产物、实际生效配置、AutoEval 报告或本地测评结果，尽量附样本明细和 run ID | 可比范围、掉点任务与样本切片、针对性探针和下一轮实验 |
+| 已采集的探针 | 对齐的 FP、仅权重、仅激活和联合伪量化输出，后端支持的候选改动和实验预算。有条件时附同配置真实算子输出 | 敏感层排名、误差分解、算子一致性检查与预算内的消融计划 |
+
+```text
+使用 $quantization-diagnostics，为 <模型 ID 或目录> 查证 <设备和推理后端> 上
+<目标精度，例如 W4A16> 的量化方案。先列出架构证据、可用配方和首版配置。
+收到原始模型与候选的测评报告后，找出掉点最大的任务和样本切片，
+在 4 次试验预算内安排下一轮实验。
+```
+
+### 实验依据与验收
+
+1. **选首版。** 分别记录权重、激活及适用的 KV cache、递推状态精度。用同模型配方或近似架构证据筛选候选，核对导出、加载、实际 kernel 与覆盖率。缺少设备或后端版本时，列出可执行前需确认的条件。
+2. **隔离误差。** 对齐任务、样本、预处理、解码和评分，检查任务级与样本切片掉点。固定层输入，比较 FP、仅权重、仅激活和联合伪量化，记录主效应与交互，再用同配置真实算子对照定位执行差异。
+3. **设计下一轮。** 从目标后端支持的粒度、组大小、量化算法与精度中选择单因素实验。先比较同一切片与父配置，再用留出样本和真实后端检查相对浮点基线的剩余损失、时延和内存。
+
+参见[架构与精度选型](skills/quantization-diagnostics/references/architecture-and-precision.md)、[探针与测评协议](skills/quantization-diagnostics/references/protocol.md)、[论文参考](skills/quantization-diagnostics/references/papers.md)及 [KDA / MXFP 专题](skills/quantization-diagnostics/references/kda-mx.md)。
+
+### 运行离线示例
+
+进入 `quantization-diagnostics` 技能目录，用 Python 3.10+ 执行。示例使用两层合成探针，两个命令均只依赖标准库。
+
+```bash
+python scripts/analyze_probes.py examples/probes.jsonl --output analysis.json
+python scripts/plan_experiments.py analysis.json examples/candidates.json --budget 2 --min-relative-l2 0.01 --kernel-gap-tolerance 0.02
+```
+
+`analysis.json` 记录每层的相对 L2、NMSE、绝对 RMS 和 MSE 交叉项。计划先复核 `layers.1.self_attn.o_proj` 的算子差异，再测试 `layers.0.mlp.down_proj` 的 per-token 激活粒度。两个阈值用于演示计划逻辑，实际取值应结合基线噪声与任务约束设置。普通线性层的伪量化回放另需 NumPy，导出、真实算子和端到端测评依赖目标模型、后端及可用设备。
+
 ## aisbench-dataset-onboarding：LLM 文本精度数据集接入
 
 [技能源码](skills/aisbench-dataset-onboarding/SKILL.md) · [ZIP 包](packages/aisbench-dataset-onboarding.zip)

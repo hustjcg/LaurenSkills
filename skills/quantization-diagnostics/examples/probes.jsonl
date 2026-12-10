@@ -1,0 +1,2 @@
+{"layer":"layers.0.mlp.down_proj","fp":[2,3],"wq":[1.99,3.01],"aq":[1,2],"waq":[1,2],"runtime":[1.005,1.995],"activation":[100,0.1,0.15,0.3,-0.2,0.5,0.06,0.17]}
+{"layer":"layers.1.self_attn.o_proj","fp":[1,2],"wq":[1,1.99],"aq":[1,2],"waq":[1,1.99],"runtime":[1.5,2.7]}

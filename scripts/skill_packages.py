@@ -14,6 +14,7 @@ RELEASES = {
     "aisbench-dataset-onboarding": (".zip",),
     "detailed-design": (".zip", ".skill"),
     "quantize-autoeval": (".zip",),
+    "quantization-diagnostics": (".zip",),
 }
 
 
