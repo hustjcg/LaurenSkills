@@ -1,6 +1,6 @@
 ---
 name: quantize-autoeval
-description: 为目标模型和推理环境选择量化方案（如 W4A4），或对照浮点基线与量化候选的测评报告，按精度、内存和性能门槛判断能否交付。AutoEval 在此用于模型测评；平台自身的安装、启动故障和服务恢复由 deploy-autoeval 处理。
+description: 为目标模型和推理环境选择量化方案（如 W4A4），或对照浮点基线与量化候选的测评报告，判断精度损失、内存和性能是否满足交付门槛。仅要求以下工作时不触发本技能：精度掉点归因、逐层探针分析交给 quantization-diagnostics；AISBench 文本评测数据集接入交给 aisbench-dataset-onboarding；AutoEval 平台自身的部署、启动故障排查与服务恢复交给 deploy-autoeval。
 metadata:
   author: "jincanguo"
   category: "Software Development"
