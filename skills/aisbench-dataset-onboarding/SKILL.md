@@ -17,14 +17,15 @@ description: Onboard or adapt LLM text accuracy/evaluation datasets into AISBenc
 
 ## 按需加载
 
-| 本次交付 | 必读资料 | 可跳过 |
-| --- | --- | --- |
-| 仅 FR 草稿 | 当前需求、仓库模板及下方协议清单中的范围和来源项 | 实现、详设和运行验收手册 |
-| 详设或协议 | [详设指南](references/design-doc-guide.md)；涉及验收设计时读[验收方法](references/acceptance-method.md)对应层 | 代码模式、上游贡献 |
-| 已冻结协议上的代码修改 | [代码模式](references/code-patterns.md)、受影响层的验收方法 | 详设写作、发布流程 |
-| 成绩复现或上游贡献 | 分别读验收方法的复现部分或[贡献指南](references/upstream-contribution.md) | 与本次交付无关的阶段 |
+只读取本次交付命中的参考文件，再定位相关章节。跨多个交付范围时按实际需要合并下列条目。对技能做行为测评时使用[隔离评测用例](tests/isolated-evaluation.md)。
 
-按[协议判定清单](references/protocol-checks.md)引用适用条目，将确定性检查与需要判断的结论分开报告。
+| 参考文件 | 何时读取 | 何时可跳过 |
+| --- | --- | --- |
+| [协议判定清单](references/protocol-checks.md) | 需要确认数据范围、来源、判分或证据。简单 FR 仅读范围、来源和适用的协议差异。 | 已冻结协议且本次修改不触及协议 |
+| [详设指南](references/design-doc-guide.md) | 需要编写或修改详设。只交付本地文档时仅读文档内容和适用检查点。 | 仅起草 FR、仅代码、仅核对验收证据 |
+| [验收方法](references/acceptance-method.md) | 需要设计或执行验收时仅读对应层。只验实现时读夹具及实现层。需要运行模型、核算汇总或复现成绩时再读对应章节。 | 仅写 FR，或详设无需展开验收方法 |
+| [代码模式](references/code-patterns.md) | 要定位、实现或检视 loader、配置、判分及测试时读取相关组件章节。 | 仅整理需求、详设文档或已有验收报告 |
+| [上游贡献指南](references/upstream-contribution.md) | 用户要求提交、推送、开 PR 或处理上游检视时。 | 本地草稿、实现或验收 |
 
 ## 阶段 0 — 明确需求与交付范围
 
@@ -48,7 +49,7 @@ description: Onboard or adapt LLM text accuracy/evaluation datasets into AISBenc
 
 冻结实现范围、评测协议和验收标准，再开发。交付详设时按 [详设指南](references/design-doc-guide.md) 形成文档；需要飞书时再读取其中的写入要求，未要求飞书时使用本地文档。
 
-按 [验收方法](references/acceptance-method.md) 分别定义实现验收、端到端验收和可选的成绩复现验收，不用模型分数量级替代实现正确性。后续协议变化同步更新文档及受影响的验证。
+本次需要展开验收设计时，按上表只读取涵盖目标的验收层，区分实现验收、端到端验收和可选的成绩复现。后续协议变化同步更新文档及受影响的验证。
 
 检查点：评测协议有版本标识；关键规则对应测试矩阵；各层验收条件在试跑前确定，无影响实现的未决事项。协议变更需记录影响并重跑相关验证。
 

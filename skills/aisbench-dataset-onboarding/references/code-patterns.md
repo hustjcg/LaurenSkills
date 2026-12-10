@@ -4,6 +4,13 @@
 
 用 `rg` 定位 `datasets/__init__.py` 的 `_DATASET_MODULES`、`cli/config_manager.py` 的 `_load_datasets_config`、`datasets/base.py`、注册器和相近配置。当前常见链路为 CLI → config_manager → OpenICLEvalTask → dataset / inferencer / evaluator → summarizer；实现可能随版本变化。
 
+### 搜不到符号时
+
+1. 用 `git rev-parse --show-toplevel` 与 `git rev-parse --short HEAD` 核对仓库和版本。先辨别是命令报错、目录已移动，还是搜索确实无匹配。
+2. 从仓库根用 `rg --files | rg '(config_manager|datasets|openicl|test_)'` 查当前目录和相近任务。如果没有 `rg`，用 `git ls-files` 列路径，用 `git grep -n -F -e '<符号或数据集名>' -- .` 查已跟踪内容。需要核对当前新增文件时，再查看 `git status --short` 列出的相关路径。
+3. 打开同类任务的现有可运行配置与集成测试，沿 import、包导出或注册器回溯到当前实现。必要时在目标 Python 环境验证导入，并核对模块的 `__file__` 是否位于预期源码或安装位置。
+4. 仍无法定位时记录已查版本、路径、搜索词、缺失符号及受影响的修改。暂停依赖该接口的变更，继续可独立完成的验证或文档工作。
+
 本文仅指导 LLM 文本精度任务；不包含多模态预处理、向量检索或性能负载适配。
 
 参考：数值问答看 `gsm8k.py`，数学答案看 `dapo_math.py`，选择题看 mmlu/ceval，摘要看 xsum/lcsts。只借鉴适用部分，官方协议优先于历史实现习惯。
@@ -100,5 +107,3 @@ from ais_bench.benchmark.openicl.icl_inferencer import GenInferencer
 - 从固定上游 revision 核对代码许可全文及版权归属，区分代码许可与数据许可。按目标仓库惯例将第三方许可声明归档；若维护者要求集中到根 LICENSE，应保留完整第三方声明及来源并删除重复文件，不改变仓库主体许可。
 - 文档对照相邻数据集目录结构；按仓库要求分别维护 README.md 与 README_en.md，包含简介、固定来源、部署命令与目录树、任务表（指标/shot/prompt/导入/配置链接）、运行方法及协议差异。
 - 两种语言的任务名、字段、数据范围和限制保持一致；历史冒烟结果标明当时口径，不将修改前结果描述为修改后已重跑。
-
-符号搜索无结果时，用 `git ls-files` 找相近 dataset 的配置和测试，沿 import 与注册入口回溯。必要时用目标 Python 验证真实导入并记录模块路径。仍无法定位则列出检索范围与缺失符号，暂停依赖该接口的修改。
