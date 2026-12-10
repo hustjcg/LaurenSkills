@@ -1,4 +1,0 @@
-interface:
-  display_name: "模型量化诊断与实验设计"
-  short_description: "核查模型架构与目标精度，按测评定位掉点并设计下一轮实验"
-  default_prompt: "使用 $quantization-diagnostics 核查给定模型的架构和目标量化精度，根据可比测评设计下一轮消融。"

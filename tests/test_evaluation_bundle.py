@@ -17,15 +17,25 @@ class EvaluationBundleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run([sys.executable, "-B", "scripts/evaluation_bundle.py", tmp],
                            cwd=ROOT, check=True)
-            with ZipFile(Path(tmp) / "quantize-autoeval-evaluation.zip") as archive:
+            bundle = Path(tmp) / "quantize-autoeval-evaluation.zip"
+            with ZipFile(bundle) as archive:
                 names = archive.namelist()
+                with ZipFile(ROOT / "packages/quantize-autoeval.zip") as install:
+                    self.assertCountEqual(names, install.namelist())
+                    for name in names:
+                        self.assertEqual(archive.read(name), install.read(name))
                 entry = "quantize-autoeval/SKILL.md"
                 self.assertEqual([n for n in names if n.endswith("/SKILL.md")], [entry])
-                links = re.findall(r"\]\((references/[^)]+/guide\.md)\)", archive.read(entry).decode())
-                self.assertEqual(len(set(links)), 6)
+                links = re.findall(r"\]\((references/[^)]+\.md)\)", archive.read(entry).decode())
+                self.assertEqual(set(links), {
+                    "references/quantization.md", "references/handoffs.md",
+                    *(f"references/{name}/guide.md" for name in (
+                        "quantization-diagnostics", "aisbench-dataset-onboarding",
+                        "detailed-design", "develop-autoeval", "deploy-autoeval")),
+                })
                 for link in links:
                     self.assertIn("quantize-autoeval/" + link, names)
-                module = "quantize-autoeval/references/quantize-autoeval/"
+                module = "quantize-autoeval/"
                 for path in ("scripts/compare_pair.py", "examples/pair.json"):
                     archive.extract(module + path, tmp)
             output = subprocess.check_output(
