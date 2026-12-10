@@ -4,7 +4,7 @@ description: 根据模型和目标推理环境生成量化方案，使用 AutoEv
 metadata:
   author: "jincanguo"
   category: "开发者测试"
-  version: "0.04"
+  version: "0.0.4"
 ---
 
 # 模型量化与 AutoEval 调优
