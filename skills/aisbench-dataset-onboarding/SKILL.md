@@ -1,6 +1,6 @@
 ---
 name: aisbench-dataset-onboarding
-description: Onboard or adapt LLM text accuracy/evaluation datasets into AISBench, including text QA, math reasoning, multiple-choice, and summarization tasks, from research and evaluation protocol to implementation, tests, and acceptance. Also supports related feature-request drafts. Excludes multimodal, embedding/reranking, traditional vision, serving, performance benchmarking, and deployment.
+description: Onboard LLM text accuracy datasets into AISBench when the model reads text and its answer or choice is scored under a text evaluation protocol. Covers QA on existing transcripts, math, multiple choice, summarization, related feature requests, implementation, tests, and acceptance. Excludes tasks requiring image or audio input, other multimodal or traditional vision tasks, embedding/reranking, serving, performance benchmarking, and deployment.
 metadata:
   author: "chenluwen"
   category: "Software Development"
@@ -9,9 +9,9 @@ metadata:
 
 # AISBench LLM 文本精度评测数据集接入
 
-按以下六阶段完成用户要求的范围，用户可见输出使用中文。仅需 FR、详设或代码时交付对应部分，不强制执行整套流程。检查点是证据要求；缺少模型或外部文档权限时记录未完成项，继续不依赖它的工作，不宣称全部验收通过。
+先看评测时模型实际读取什么、协议给什么计分。给定转写稿，用文本问题和参考答案评问答准确率，按文本任务接入。给定原始音频，让模型转写并评字错率，转入语音识别评测。混合需求中可独立验收的文本部分可以单独交付。
 
-不覆盖多模态、Embedding/Reranker、传统视觉任务、性能压测、服务部署。遇到这些请求时说明范围，转向对应流程；混合需求可先完成明确独立的文本部分，不能将其他部分宣称为已适配。Agent/工具调用轨迹与执行环境评测也不作为默认文本任务处理，需要单独设计。 独立的通用详设或跨端 FR 同步可交给 detailed-design。
+按用户要求选择以下阶段，用中文交付。仅需 FR、详设或代码时交付对应部分。缺少模型或外部文档权限时，记录受影响的验收项，继续可独立完成的工作。Agent 工具调用轨迹与执行环境评测需单独设计。通用详设或跨端 FR 同步可交给 detailed-design。
 
 ## 适用范围
 
@@ -44,7 +44,7 @@ metadata:
 
 1. 数据集：从官方仓库、数据卡、论文确认版本、split、条数、字段、答案格式、许可、官方判分实现。
 2. 框架：检索当前 `datasets/__init__.py` 的 `_DATASET_MODULES`、配置加载逻辑及相近任务；确认是否已接入、可复用组件和名称冲突。不要依赖固定行号。
-3. 成绩：查找原始发布页或报告，同时记录精确模型版本、数据版本、shot、CoT、提示词、解码参数和指标。没有可比成绩时如实记录；搜索摘要只用于定位来源。
+3. 成绩：查找原始发布页或报告，核对模型版本、数据版本、shot、CoT、提示词、解码参数和指标。若原始成绩不可得或条件不匹配，在对应模型和指标旁标“未验证”，写明缺哪份来源或哪项可比条件。单列已由数据卡确认的协议，继续交付有依据的配置和本地测试。搜索摘要只用于定位来源。
 4. 形成评测协议：固定数据版本与样本范围、示例来源、prompt、抽取、判分、聚合、失败处理及验收方式；确认是生成式判分还是选择题候选打分等当前仓库支持的模式，不将所有任务强制套入 GenInferencer。禁止将待评测样本或答案用作 few-shot 示例。
 
 检查点：带来源及核对日期的调研记录、评测协议草案；未确定项列明影响。
