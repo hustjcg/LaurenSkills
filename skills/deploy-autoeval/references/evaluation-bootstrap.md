@@ -4,6 +4,8 @@
 
 DeepSWE 若使用原生 Pier，按 [Pier x86 部署与验收](deepswe-pier-x86.md) 操作。下文的 DeepSWE 配置、SSH 模板和平台运行 ID 对应 AISBench/Harbor。
 
+平台主机、生成模板的执行节点和运行预检的客户端各自按[部署入口](../SKILL.md)设置本机的 `SKILL`。以下 Python 工具取自对应版本的 `$SKILL/scripts`，SQL、清单和启动配置取自已校验的 `$KIT`。
+
 ## 1. 在执行节点准备文件
 
 ### 先还原平台目录和对象
@@ -15,10 +17,13 @@ DeepSWE 若使用原生 Pier，按 [Pier x86 部署与验收](deepswe-pier-x86.m
 ~~~bash
 set -euo pipefail
 (cd "$KIT" && sha256sum --quiet -c SHA256SUMS)
+for file in evaluation_seed.py startup_inputs.py; do
+  test -r "$SKILL/scripts/$file"
+done
 docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U "$PG_ROLE" -d "$AE_DB" < "$KIT/catalog.sql"
 work=$(docker exec "$API_CONTAINER" mktemp -d /tmp/ae-eval-seed.XXXXXXXX)
 for file in evaluation_seed.py startup_inputs.py; do
-  docker exec -i "$API_CONTAINER" sh -ec 'umask 077; cat > "$1"' sh "$work/$file" < "$KIT/.skills/deploy-autoeval/scripts/$file"
+  docker exec -i "$API_CONTAINER" sh -ec 'umask 077; cat > "$1"' sh "$work/$file" < "$SKILL/scripts/$file"
 done
 for file in evaluation-seed.zip startup-inputs.json; do
   docker exec -i "$API_CONTAINER" sh -ec 'umask 077; cat > "$1"' sh "$work/$file" < "$KIT/$file"
@@ -100,7 +105,7 @@ save_cache public.ecr.aws/d3j8x8q7/swe-bench-202605:kh75679ajj3b8dtd7se3h7z0a183
 
 ## 3. 生成执行模板并部署到平台
 
-`scripts/render_evaluation_resources.py` 在**目标 Linux 执行节点**运行，需要 Python 3 和 Docker。一个 SSH 资源的 `executors` 每个工具家族只容纳一个镜像/提交。快照中 GPQA 和 MMMU-Pro 均属 `aisbench`，但工具提交不同；在同一主机登记两个不同 `binding_key` 的资源，各自生成一份。DeepSWE 与 AutomationBench 使用相同版本 Harbor 时可在同一项挂两套资源。脚本只生成一个新资源片段，不含凭据，也不会写配置或拉取镜像。
+`$SKILL/scripts/render_evaluation_resources.py` 在**目标 Linux 执行节点**运行，需要 Python 3 和 Docker。一个 SSH 资源的 `executors` 每个工具家族只容纳一个镜像/提交。快照中 GPQA 和 MMMU-Pro 均属 `aisbench`，但工具提交不同；在同一主机登记两个不同 `binding_key` 的资源，各自生成一份。DeepSWE 与 AutomationBench 使用相同版本 Harbor 时可在同一项挂两套资源。脚本只生成一个新资源片段，不含凭据，也不会写配置或拉取镜像。
 
 1. 从已校验的镜像清单取目标执行镜像 ID。GPQA 使用 `autoeval/r13-aisbench:525ed17-locked`，MMMU-Pro 使用 `autoeval/r13-aisbench:031a793-locked`，Harbor 使用 `autoeval/harbor-runner:main-f4d0ea9` 或已在新节点校验的重建镜像。镜像内 `git -C /benchmark rev-parse HEAD` 必须与目标 Profile 的完整 `tool.revision` 一致；在同一镜像和执行账号下比较 `sha256sum /benchmark/<scorer_reference>` 与 `scorer_sha256`。
 2. 准备此节点上常驻的规划容器，使用包含 Python、固定适配器及规划依赖的发布镜像，命名为本目标独有的 `ANCHOR_NAME`。首次安装且镜像包含这些依赖时可用下面的独立容器。重用已有容器时先检查运行状态和镜像 ID。锚定的规划容器与平台为每个测评创建的分片分别校验。
@@ -119,7 +124,7 @@ docker exec "$ANCHOR_NAME" sh -ec 'python3 --version; git --version; command -v 
 set -euo pipefail
 umask 077
 fragments=$(mktemp -d)
-python3 "$REPO/.skills/deploy-autoeval/scripts/render_evaluation_resources.py" \
+python3 "$SKILL/scripts/render_evaluation_resources.py" \
   gpqa --resource-id "$SSH_ID" --assets "$ASSETS" --planning-container "$ANCHOR_NAME" \
   --revision "$PROFILE_REVISION" --image-id "$EXEC_IMAGE_ID" > "$fragments/$SSH_ID.json"
 ~~~
@@ -177,9 +182,8 @@ docker run --rm --pull=never --network none --user "$(id -u):$(id -g)" \
 
 ~~~bash
 set -euo pipefail
-s="$KIT/.skills/deploy-autoeval/scripts"
 platform=(--base-url "$GATEWAY" --ca-file "$CA_FILE" --user "$GW_USER" --target-id "$TARGET_ID")
-python "$s/compile_evaluation_input.py" "${platform[@]}" --file "$KIT/startup-inputs.json" \
+python "$SKILL/scripts/compile_evaluation_input.py" "${platform[@]}" --file "$KIT/startup-inputs.json" \
   --dataset GPQA --tool-root /benchmark --datasets-dir /benchmark/ais_bench/datasets
 ~~~
 
@@ -198,13 +202,13 @@ umask 077
 args=(--base-url "$GATEWAY" --ca-file "$CA_FILE" --user "$GW_USER"
       --dataset GPQA --scope lite --target-id "$TARGET_ID" --resource-id "$SSH_ID"
       --compilation-id "$COMPILATION_ID" --manifest-id "$LITE_MANIFEST_ID")
-python3 "$REPO/.skills/deploy-autoeval/scripts/check_evaluation_readiness.py" "${args[@]}"
-python3 "$REPO/.skills/deploy-autoeval/scripts/accept_evaluation.py" "${args[@]}" --state-file "$STATE"
+python3 "$SKILL/scripts/check_evaluation_readiness.py" "${args[@]}"
+python3 "$SKILL/scripts/accept_evaluation.py" "${args[@]}" --state-file "$STATE"
 ~~~
 
 本次模型和资源已获真实调用授权，且费用策略已确认后，在同一终端运行。`BUDGET_REF` 是授权引用；费用上限由已配置的平台账本或供应商执行。超时保留 `STATE` 和原运行标识，先续查已提交运行。
 
 ~~~bash
-python3 "$REPO/.skills/deploy-autoeval/scripts/accept_evaluation.py" "${args[@]}" \
+python3 "$SKILL/scripts/accept_evaluation.py" "${args[@]}" \
   --state-file "$STATE" --submit --max-samples 1 --max-attempts 1 --budget-ref "$BUDGET_REF"
 ~~~
