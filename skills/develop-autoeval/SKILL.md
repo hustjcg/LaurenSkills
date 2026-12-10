@@ -3,7 +3,7 @@ name: develop-autoeval
 description: 在 AutoEval 仓库开发功能、修复缺陷或接续已有分支。用于定位工作树、分段验证和提交、整理中文 PR、跟踪合入，以及按被测版本交付预览或交接任务。也支持批量规范历史 PR 标题。
 metadata:
   author: "chenluwen"
-  category: "编码"
+  category: "Software Development"
   version: "0.0.3"
 ---
 

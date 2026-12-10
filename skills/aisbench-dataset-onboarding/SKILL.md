@@ -3,7 +3,7 @@ name: aisbench-dataset-onboarding
 description: Onboard or adapt LLM text accuracy/evaluation datasets into AISBench, including text QA, math reasoning, multiple-choice, and summarization tasks, from research and evaluation protocol to implementation, tests, and acceptance. Also supports related feature-request drafts. Excludes multimodal, embedding/reranking, traditional vision, serving, performance benchmarking, and deployment.
 metadata:
   author: "chenluwen"
-  category: "编码"
+  category: "Software Development"
   version: "0.0.3"
 ---
 

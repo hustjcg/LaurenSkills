@@ -3,7 +3,7 @@ name: detailed-design
 description: 根据需求、实际代码与官方资料编写或迭代技术详细设计，支持飞书、Word及按目标仓库模板创建或更新 GitHub Feature Request（FR）。适用于架构、接口、数据适配、验收测试、评审修改及详设与FR同步；也可根据已有需求独立整理FR。
 metadata:
   author: "chenluwen"
-  category: "软件实现设计"
+  category: "Software Development"
   version: "0.0.3"
 ---
 

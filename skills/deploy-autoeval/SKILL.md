@@ -3,7 +3,7 @@ name: deploy-autoeval
 description: 部署、升级、验收或恢复单团队 AutoEval 测评平台。适用于按远端 main 发布 OBS 镜像、制作跨环境离线升级包、Linux 内网部署、Windows 本地开发和测评验收。
 metadata:
   author: "chenluwen"
-  category: "构建"
+  category: "Software Development"
   version: "0.0.3"
 ---
 
