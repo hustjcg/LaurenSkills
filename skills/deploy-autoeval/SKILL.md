@@ -15,6 +15,15 @@ metadata:
 
 先依据用户目标和可取得的只读证据判断发布、首装、升级、验收或恢复。每次只打开命中场景的手册，再定位本次步骤。修改 AutoEval 代码或整理 PR 时交给 develop-autoeval。
 
+手册中的 `$SKILL` 指向当前主机上 **deploy-autoeval 的 SKILL.md 所在目录**。仓库安装和独立 ZIP 解包都以这个文件定位。需要运行包内脚本时，在该主机的 Bash 中把 `SKILL` 设为这个目录，再执行以下检查。切换到另一台主机时，使用该机上与发布版本匹配的 Skill 副本。平台源码用 `$REPO`，测评资源包用 `$KIT`。
+
+```bash
+set -eu
+SKILL=$(realpath -e -- "${SKILL:?请设置为 deploy-autoeval 的 SKILL.md 所在目录}")
+test -r "$SKILL/SKILL.md"
+test -d "$SKILL/scripts"
+```
+
 | 手册 | 读取条件 | 可跳过的场景 |
 | --- | --- | --- |
 | [平台发布](references/platform-release.md) | 按 main 发布镜像、制作跨环境升级包或应用该包。只出 OBS 包时，以回读完整 ZIP 并校验为交付终点。 | 日常健康检查、单独的 Windows 本地启动 |

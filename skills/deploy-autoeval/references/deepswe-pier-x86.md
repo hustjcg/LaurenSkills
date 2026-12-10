@@ -206,7 +206,10 @@ python3.12 -m venv "$MINI_VENV"
 "$CTRL/venv/bin/python" -c 'from local_pier_agent import ControllerMiniSwe'
 ~~~
 
-`pip check` 和两种模型消息配置的自检均应通过。依赖缺失时先复核 wheelhouse 清单、解释器及解包目录。上述自检不调用模型。[Pier 适配器](../scripts/pier_x86_lite/local_pier_agent.py) · [MiniSwe 执行与自检](../scripts/pier_x86_lite/worker.py)
+`pip check` 和两种模型消息配置的自检均应通过。依赖缺失时先复核 wheelhouse 清单、解释器及解包目录。上述自检不调用模型。
+
+- MiniSwe 消息配置自检失败，或需要追踪模型请求与命令执行时，读取 `$SKILL/scripts/pier_x86_lite/worker.py`。
+- Pier 加载 `ControllerMiniSwe` 失败，或需要核对任务容器检查与 Worker 启动参数时，读取 `$SKILL/scripts/pier_x86_lite/local_pier_agent.py`。
 
 按目标平台的模型服务模板将实际模型 ID 赋给 `MODEL_ID`，并将无内嵌凭据的 HTTPS API 基址赋给 `OPENAI_API_BASE`。由受保护的凭据来源把 `OPENAI_API_KEY` 注入已启动的控制进程。交互式验收可在控制容器内执行 `set +x`，再以 `IFS= read -rs -p '模型 API 密钥：' OPENAI_API_KEY` 关闭回显读取。这样命令历史、Docker 创建参数和共享目录中均无密钥。选择一种执行方式且仅提交一次。以下在同一控制环境中执行，选定的服务须支持 OpenAI 兼容的聊天与工具调用。本次 DeepSeek 验收使用 `MINISWE_THINKING_DISABLED=1` 以匹配该服务的工具调用模式，其他服务按其已验证的接口约定设置。
 

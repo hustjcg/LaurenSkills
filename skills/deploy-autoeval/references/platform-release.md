@@ -36,13 +36,13 @@ git archive "$REV" | tar -xf - -C "$STAGE"
 
 在有授权的发布机使用 obsutil 或 OBS 兼容 SDK。凭据取自受保护的配置。按当次桶和前缀发布，例如 `images/autoeval/releases/<日期>-<短提交>/`。先上传各架构归档及前端到带内容摘要的对象键，再上传 ZIP、校验文件、清单与部署文档。对象已存在时比较长度并回读计算 SHA-256；内容冲突时使用新的发布前缀并同步更新清单。重试继续核对已完成的对象。
 
-用空下载目录实测轻量包。在联网中转机解压并核对轻量包后执行以下命令。将 `FULL` 设为本次完整包的文件名，`VERIFY` 设为本 Skill 中 [verify_platform_release.py](../scripts/verify_platform_release.py) 的绝对路径，`LIGHT` 设为轻量 ZIP 的绝对路径，`REV` 取自本次锁定的 Git 提交。
+用空下载目录实测轻量包。在联网中转机解压并核对轻量包后，从解压目录执行以下命令。按[部署入口](../SKILL.md)设置中转机上的 `SKILL`。将 `FULL` 设为本次完整包的文件名，`LIGHT` 设为轻量 ZIP 的绝对路径，`REV` 取自本次锁定的 Git 提交。
 
 ```bash
 set -eu
 relay=$(mktemp -d)
 python3 download_offline.py "$relay"
-python3 "$VERIFY" "$REV" "$relay/$FULL" "$LIGHT"
+python3 "$SKILL/scripts/verify_platform_release.py" "$REV" "$relay/$FULL" "$LIGHT"
 ```
 
 在隔离环境从完整 ZIP 解压后逐个运行 `python3 prepare.py "$role" "$cache"`，每个角色使用独立的空缓存。关闭外网，使用 `docker load -i "$cache/platform.tar.gz"`，核对导入后的 ID、OS/Architecture 和提交标签。发布前再读取远端 main；若分支已移动，交付中写明构建提交和新 head，按请求决定是否针对新提交继续构建。最终提供两个 ZIP、完整包摘要、可复制的 OBS 路径、部署文档和实测范围。
