@@ -4,7 +4,7 @@ description: 在 AutoEval 仓库修改代码、修复缺陷、隔离工作树或
 metadata:
   author: "chenluwen"
   category: "Software Development"
-  version: "0.0.3"
+  version: "0.0.5"
 ---
 
 # AutoEval 开发与 PR 流程

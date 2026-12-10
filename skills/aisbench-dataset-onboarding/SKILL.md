@@ -4,7 +4,7 @@ description: Onboard LLM text accuracy datasets into AISBench when the model rea
 metadata:
   author: "chenluwen"
   category: "Software Development"
-  version: "0.0.3"
+  version: "0.0.5"
 ---
 
 # AISBench LLM 文本精度评测数据集接入
