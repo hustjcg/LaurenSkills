@@ -1,4 +1,4 @@
-# AI Evaluation Skills
+# Quantization Evaluation Skills
 
 ## 模型量化与 AutoEval 调优
 
