@@ -24,3 +24,7 @@ msmodelslim quant --model_path "$MODEL_PATH" --save_path "$WORKDIR/round_1/quant
 - **精度**　选择同一数据版本、Full/Lite 清单和评分配置，逐侧执行。回读每个样本的预测及判分，按预先约定处理缺测。保留原始样本和报告地址。[任务管理](https://github.com/AISBench/autoeval-platform/blob/83bd47ab9eb6f37eb99e7d0a0e526bb90194f5bc/docs/unified-evaluation-tasks.md)
 - **性能**　在「控制台 → 性能测评」选普通推理，固定引擎、并行策略、卡型卡数、请求轨迹、并发、目标输入长度、最大输出长度和预热。逐侧预检并提交，回读完整原生结果，核对成功数、实际生成 token、测量窗口和延迟统计口径。峰值设备内存取相同采样范围和方法。[平台作业与原始结果](https://github.com/AISBench/autoeval-platform/blob/83bd47ab9eb6f37eb99e7d0a0e526bb90194f5bc/docs/performance-evaluation.md)
 - **交接**　把四个任务及报告标识写入配对记录，使用脱敏产物引用。单侧失败时保留可用结果、脱敏后的错误摘要和任务标识，明确恢复所需环节后再续跑。
+
+### 提交回执未知
+
+若提交超时或连接中断，记录已提交的侧别、任务类型、请求标识、时间范围和已完成侧的报告引用。用现有请求标识或平台任务列表回读；已找到原任务时继续跟踪并复用其结果。只有明确确认原任务未创建，才在原授权和预算内重试该次提交。无法确定时保留待确认状态，交付已知结果及待回读项。
