@@ -4,7 +4,7 @@ description: 编写、评审或迭代技术详细设计（Word 或飞书），�
 metadata:
   author: "chenluwen"
   category: "Software Development"
-  version: "0.0.5"
+  version: "1.0.0"
 ---
 
 # 详细设计文档
