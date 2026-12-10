@@ -6,9 +6,9 @@ from skill_packages import check, rebuild, source_files
 
 
 def build(folder):
-    files = source_files("quantize-autoeval")
+    files = source_files("autoeval-guide")
     folder.mkdir(parents=True, exist_ok=True)
-    package = folder / "quantize-autoeval-evaluation.zip"
+    package = folder / "autoeval-guide-evaluation.zip"
     rebuild(package, files)
     check(package, files)
     return package

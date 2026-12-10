@@ -18,17 +18,17 @@ def run(root, script, *args):
 
 
 class DistributionTests(unittest.TestCase):
-    def test_only_the_main_quantization_skill_is_discoverable(self):
+    def test_only_autoeval_guide_is_discoverable(self):
         skills = ROOT / "skills"
-        self.assertEqual(list(skills.rglob("SKILL.md")), [skills / "quantize-autoeval/SKILL.md"])
+        self.assertEqual(list(skills.rglob("SKILL.md")), [skills / "autoeval-guide/SKILL.md"])
 
     def test_standalone_skill_can_read_a_legacy_pair(self):
-        skill = ROOT / "skills/quantize-autoeval"
+        skill = ROOT / "skills/autoeval-guide"
         # Windows sandbox temp paths can exceed MAX_PATH with the nested AISBench fixture.
         with tempfile.TemporaryDirectory(dir=ROOT) as temp:
             install = Path(temp) / skill.name
             shutil.copytree(skill, install)
-            result = run(install, "scripts/compare_pair.py", str(ROOT / "tests/fixtures/legacy-quantization-pair.json"))
+            result = run(install / "references/quantize-autoeval", "scripts/compare_pair.py", str(ROOT / "tests/fixtures/legacy-quantization-pair.json"))
             self.assertEqual(result.returncode, 0, result.stderr)
             report = json.loads(result.stdout)
             self.assertEqual(report["threshold_status"], "pass")
@@ -45,7 +45,7 @@ class DistributionTests(unittest.TestCase):
             (root / "README.md").touch()
             (root / "packages").mkdir()
             for skill in (
-                "quantize-autoeval", "quantization-diagnostics", "aisbench-dataset-onboarding", "detailed-design"
+                "autoeval-guide", "quantization-diagnostics", "aisbench-dataset-onboarding", "detailed-design"
             ):
                 source = root / "skills" / skill / "SKILL.md"
                 source.parent.mkdir(parents=True)
@@ -74,11 +74,11 @@ class DistributionTests(unittest.TestCase):
                 self.assertIn("deploy-autoeval.zip", result.stderr)
             result = run(root, scripts[0], "--build", "deploy-autoeval")
             self.assertEqual(result.returncode, 0, result.stderr)
-            skill = "quantize-autoeval"
+            skill = "autoeval-guide"
             raw = (root / "skills" / skill / "SKILL.md").read_bytes()
             with ZipFile(root / "packages" / (skill + ".zip"), "w") as z:
                 z.writestr(f"{skill}/SKILL.md", raw.replace(b"\n", b"\r\n"))
             for name in scripts:
                 result = run(root, name)
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn("contents differ: quantize-autoeval/SKILL.md", result.stderr)
+                self.assertIn("contents differ: autoeval-guide/SKILL.md", result.stderr)
