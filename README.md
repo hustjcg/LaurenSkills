@@ -2,15 +2,16 @@
 
 这套 Agent Skills 将量化方案选择、对照测评和误差诊断串成一个流程。先用 `quantize-autoeval` 为目标设备选择量化方案，在同一批样本上比较量化前后的精度与性能；发现精度下降时，将测评结果交给 `quantization-diagnostics`，定位误差来源并设计下一轮实验。
 
-## 选择技能
+## 六个参评 Skill
 
 | 你要做什么 | 使用哪个技能 |
 | --- | --- |
 | 为目标设备选择量化方案，用 AutoEval 对比精度、吞吐、时延和峰值内存 | [quantize-autoeval](skills/quantize-autoeval/SKILL.md) |
 | 排查精度下降的原因，用逐层探针区分权重、激活和算子误差，设计下一轮实验 | [quantization-diagnostics](skills/quantization-diagnostics/SKILL.md) |
 | 把业务文本数据集接入 AISBench，确定样本范围和评分规则 | [aisbench-dataset-onboarding](skills/aisbench-dataset-onboarding/SKILL.md) |
-
-配套工具：[AutoEval 开发](skills/develop-autoeval/SKILL.md) · [AutoEval 部署与验收](skills/deploy-autoeval/SKILL.md) · [技术详设与 FR](skills/detailed-design/SKILL.md)
+| 把需求落实为技术详设，并与 FR 的验收条件对齐 | [detailed-design](skills/detailed-design/SKILL.md) |
+| 在 AutoEval 实现任务或报告功能，回归并交接被测版本 | [develop-autoeval](skills/develop-autoeval/SKILL.md) |
+| 部署或升级 AutoEval，从任务入口核对样本和报告 | [deploy-autoeval](skills/deploy-autoeval/SKILL.md) |
 
 ## 快速上手
 
